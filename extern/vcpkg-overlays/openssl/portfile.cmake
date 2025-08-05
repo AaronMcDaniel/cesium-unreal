@@ -17,8 +17,9 @@ message(STATUS "Using Unreal Engine installation at $ENV{UNREAL_ENGINE_ROOT}")
 
 # Some old versions of UE used to have multiple versions of OpenSSL, with different versions used on different platforms.
 # That is no longer the case in UE 5.3, 5.4, and 5.5, but the below logic may need to change if that ever happens again.
+# requires version numbering format to folders which includes . in folder name, ignores additional folders like "Patches"
 set(OPENSSL_VERSIONS_DIR "$ENV{UNREAL_ENGINE_ROOT}/Engine/Source/ThirdParty/OpenSSL")
-file(GLOB OPENSSL_POSSIBLE_ROOT_DIRS LIST_DIRECTORIES true "${OPENSSL_VERSIONS_DIR}/*")
+file(GLOB OPENSSL_POSSIBLE_ROOT_DIRS LIST_DIRECTORIES true "${OPENSSL_VERSIONS_DIR}/*.*")
 
 # Find the subdirectories, each of which should represent an OpenSSL version.
 set(OPENSSL_VERSION_DIRS "")
